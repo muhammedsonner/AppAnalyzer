@@ -39,3 +39,15 @@ Thumbs.db
 
 # --------------
 docs/
+
+
+# Local datasets
+frontend/src/data/raw_reviews.json
+frontend/src/data/apps_metadata.json
+backend/data_pipeline/*.csv
+
+# Local filter/data configuration
+frontend/src/data/filterOptions.js
+
+# Trained models, API kullanmıyorsa
+backend/models/*.pkl

@@ -2,20 +2,10 @@ import time
 import os
 import json
 import config
+from config import log_operation
 import pandas as pd
 from google_play_scraper import app as play_app
 from scrapers.playstore_scraper import scrape_playstore_reviews
-
-
-def log_operation(message: str):
-    """Yapılan işlemleri operation_history.log dosyasına ve ekrana yazar."""
-    log_path = os.path.join(config.LOGS_DIR, "operation_history.log")
-    timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-    log_text = f"[{timestamp}] {message}"
-    
-    with open(log_path, "a", encoding="utf-8") as f:
-        f.write(log_text + "\n")
-    print(log_text)
 
 
 
