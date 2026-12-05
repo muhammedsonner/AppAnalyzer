@@ -21,16 +21,16 @@ with open(
 
 def main():
 
-    from data_pipeline.db_manager import db_manager
+    from data.database.db_manager import db_manager
 
     PLAYSTORE_REVIEWS_PER_SCORE = 1000  # Her yıldız için çekilecek en fazla yorum sayısı
     PLAYSTORE_TARGET_SCORES = [1, 2, 3, 4, 5]
     COOLDOWN_SECONDS = 5  # Bekleme süresi
 
-    TARGET_COLLECTION = "raw_reviews"
-    SCRAPE_LANG = "tr"
-    SCRAPE_COUNTRY = "tr"
-    TARGET_METADATA_COLLECTION = "apps_metadata"
+    TARGET_COLLECTION = "raw_reviews_en"
+    SCRAPE_LANG = "en"
+    SCRAPE_COUNTRY = "en"
+    TARGET_METADATA_COLLECTION = "apps_metadata_en"
 
     # --- MongoDB Bağlantı Kontrolü ---
 

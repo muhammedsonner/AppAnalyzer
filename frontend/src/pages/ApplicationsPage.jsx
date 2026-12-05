@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-import SectionHeading from "../components/SectionHeading";
-import AppGrid from "../components/AppGrid";
+import SectionHeading from "../components/common/SectionHeading";
+import AppGrid from "../components/apps/AppGrid";
 import FilterDropdown from "../components/filters/FilterDropdown";
 import NumberRangeFilter from "../components/filters/NumberRangeFilter";
-import SearchBar from "../components/SearchBar";
+import SearchBar from "../components/common/SearchBar";
 
-import { applications } from "../data/applications";
+import { getApplications } from "../api/applications";
 
 import {
   sentimentOptions,
   pricingOptions,
   sortOptions,
-} from "../data/filterOptions";
+} from "../constants/filterOptions";
 
 const title = "Tüm Uygulamalar";
 
@@ -20,6 +20,9 @@ const description =
   "Uygulamaları puanlarına, incelenen yorum sayılarına ve duygu analizlerine göre keşfet.";
 
 const ApplicationsPage = () => {
+  const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [minReviewCount, setMinReviewCount] = useState("");
   const [maxReviewCount, setMaxReviewCount] = useState("");
@@ -28,6 +31,17 @@ const ApplicationsPage = () => {
   const [sentimentRange, setSentimentRange] = useState("");
   const [pricing, setPricing] = useState("");
   const [sortBy, setSortBy] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    getApplications({}, { signal: controller.signal })
+      .then((data) => setApplications(data))
+      .catch((err) => {
+        if (err.name !== "AbortError") setError(err.message);
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   // Uygulamaları filtrele.
   const filteredApplications = applications.filter((app) => {
@@ -126,7 +140,7 @@ const ApplicationsPage = () => {
   };
 
   return (
-    <main className="w-full min-w-0">
+    <main className="w-full min-w-0 bg-background">
       {/* HEADING */}
       <section className="w-full">
         <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
@@ -216,14 +230,14 @@ const ApplicationsPage = () => {
       {/* APP LIST */}
       <section className="w-full">
         <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
-          <p className="mb-4 text-sm text-gray-600">
+          <p className="mb-4 text-sm text-muted">
             {sortedApplications.length} uygulama bulundu
           </p>
           {sortedApplications.length > 0 ? (
             <AppGrid applications={sortedApplications} />
           ) : (
             <div className="py-16 text-center">
-              <p className="text-gray-600">
+              <p className="text-muted">
                 x Seçtiğiniz filtrelere uygun uygulama bulunamadı.
               </p>
             </div>

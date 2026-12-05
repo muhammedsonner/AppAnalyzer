@@ -53,10 +53,10 @@ const FilterDropdown = ({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         className="flex w-full min-w-0 items-center gap-2
-                   rounded-lg border border-gray-300
-                   bg-white px-3 py-2.5 text-sm
+                   rounded-lg border border-border
+                   	bg-surface px-3 py-2.5 text-sm
                    text-left transition-colors
-                   hover:bg-gray-50 cursor-pointer"
+                   hover:border-accent cursor-pointer"
       >
         <span className="min-w-0 flex-1 truncate">
           {selectedOption ? selectedOption.label : title}
@@ -77,8 +77,8 @@ const FilterDropdown = ({
           aria-label={`${title} seçenekleri`}
           className="absolute left-0 top-full z-50 mt-2
                      max-h-64 w-full overflow-y-auto
-                     rounded-lg border border-gray-200
-                     bg-white p-1.5 shadow-lg"
+                     rounded-lg border border-border bg-surface
+                     p-1.5 shadow-lg"
         >
           {options.map((option) => (
             <button
@@ -90,7 +90,8 @@ const FilterDropdown = ({
               className="flex w-full items-center justify-between
                          gap-2 rounded-md px-3 py-2.5
                          text-sm text-left whitespace-nowrap
-                         transition-colors hover:bg-gray-100
+                         text-foreground transition-colors
+                         hover:bg-accent-subtle hover:text-accent-hover
                          cursor-pointer"
             >
               <span>{option.label}</span>

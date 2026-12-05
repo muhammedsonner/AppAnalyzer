@@ -1,0 +1,13 @@
+{
+  "bias_vector": [
+    0.0,
+    0.27,
+    0.5
+  ],
+  "max_len": 128,
+  "id2label": {
+    "0": "Negatif",
+    "1": "Nötr",
+    "2": "Pozitif"
+  }
+}

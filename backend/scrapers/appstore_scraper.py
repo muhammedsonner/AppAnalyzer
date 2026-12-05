@@ -6,7 +6,7 @@ from app_store_scraper import AppStore
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
-from data_pipeline.db_manager import db_manager
+from data.database.db_manager import db_manager
 
 def scrape_appstore_reviews(app_name: str, app_id: str, count: int = 500, target_scores: list = None):
     """

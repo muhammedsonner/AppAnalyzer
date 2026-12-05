@@ -8,7 +8,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Ham veri çıktıları (CSV export), uygulama listeleri ve loglar
-backend/raw_data/
+backend/data/datasets/raw_data/
 backend/apps_to_scrape/
 backend/logs/
 
@@ -44,10 +44,12 @@ docs/
 # Local datasets
 frontend/src/data/raw_reviews.json
 frontend/src/data/apps_metadata.json
-backend/data_pipeline/*.csv
+backend/data/datasets/**/*.csv
+*.parquet
 
-# Local filter/data configuration
-frontend/src/data/filterOptions.js
-
-# Trained models, API kullanmıyorsa
-backend/models/*.pkl
+# Trained models / ağırlık dosyaları
+backend/models/**/*.pkl
+*.pt
+*.pth
+*.safetensors
+*.bin

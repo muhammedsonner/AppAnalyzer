@@ -3,7 +3,7 @@ import sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from data_pipeline.db_manager import db_manager
+from data.database.db_manager import db_manager
 
 
 def dedupe_reviews():

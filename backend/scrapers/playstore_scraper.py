@@ -3,11 +3,44 @@ import pandas as pd
 from tqdm import tqdm
 import time
 import sys
-from google_play_scraper import reviews, Sort
+from google_play_scraper import reviews, Sort, app as gp_app
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
-from data_pipeline.db_manager import db_manager
+from data.database.db_manager import db_manager
+
+
+def lang_to_country(lang: str) -> str:
+    """Kayıttaki dil kodundan Play Store ülke kodunu üretir (en -> us, tr -> tr)."""
+    lang = (lang or "tr").lower()
+    return "us" if lang == "en" else lang
+
+
+def fetch_playstore_app_details(package_name: str, country: str = "tr", lang: str = "en") -> dict:
+    """
+    Tek bir istekle uygulamanın detaylarını çeker ve DB alan adlarına göre normalize eder.
+
+    - lang: Metinsel alanların (kategori gibi) dili. Kategorilerin İngilizce gelmesi için "en".
+    - country: Uygulamanın arandığı mağaza ülkesi (bölgeye özel uygulamalar için önemli).
+
+    Dönen sözlük: {"app_rating", "is_free", "category", "icon_url"} (alınamayanlar None).
+    NotFoundError dahil hatalar çağırana iletilir.
+    """
+    details = gp_app(package_name, lang=lang, country=country)
+
+    raw_score = details.get("score")
+    app_rating = round(raw_score, 2) if isinstance(raw_score, (int, float)) else None
+
+    is_free = details.get("free")
+    if is_free is None and details.get("price") is not None:
+        is_free = details.get("price") == 0
+
+    return {
+        "app_rating": app_rating,
+        "is_free": bool(is_free) if is_free is not None else None,
+        "category": details.get("genre") or None,
+        "icon_url": details.get("icon") or None,
+    }
 
 def scrape_playstore_reviews(
                              app_name: str,

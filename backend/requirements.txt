@@ -1,7 +1,13 @@
+fastapi[standard]
+scikit-learn
+joblib
 pandas
+pyarrow
 requests
 beautifulsoup4
 google-play-scraper
 pymongo
 tqdm
 python-dotenv
+torch
+transformers

@@ -1,5 +1,5 @@
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 import HomePage from "./pages/HomePage";
 import ApplicationsPage from "./pages/ApplicationsPage";
 import { Routes, Route } from "react-router-dom";
@@ -8,7 +8,7 @@ import AboutPage from "./pages/AboutPage";
 
 const App = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
 
       <div className="flex-1 min-w-0">
@@ -26,4 +26,3 @@ const App = () => {
 };
 
 export default App;
-import { useEffect, useState } from "react";
